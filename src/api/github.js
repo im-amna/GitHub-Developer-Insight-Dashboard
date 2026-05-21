@@ -14,6 +14,12 @@ export const fetchRepos = async (username) => {
   const response = await githubAPI.get(
     `/users/${username}/repos?per_page=100`
   );
+  return response.data;
+};
+export const fetchActivity = async (username) => {
+  const response = await githubAPI.get(
+    `/users/${username}/events/public`
+  );
 
   return response.data;
 };

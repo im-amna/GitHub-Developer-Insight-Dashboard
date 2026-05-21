@@ -1,6 +1,7 @@
 import SearchBar from "../components/SearchBar";
 import ProfileCard from "../components/ProfileCard";
 import RepoList from "../components/RepoList";
+import RecentActivity from "../components/RecentActivity";
 import LanguageChart from "../components/LanguageChart";
 import SummaryCard from "../components/SummaryCard";
 
@@ -9,11 +10,13 @@ import useGithubUser from "../hooks/useGithubUser";
 import calculateLanguages from "../utils/calculateLanguages";
 import generateSummary from "../utils/generateSummary";
 import LoadingSpinner from "../components/LoadingSpinner";
+import ErrorMessage from "../components/ErrorMessage";
 
 function Home() {
   const {
     user,
     repos,
+    activity,
     loading,
     error,
     getGithubData,
@@ -40,9 +43,7 @@ function Home() {
         />
 
         {error && (
-          <div className="mt-5 p-4 rounded-xl bg-red-100 text-red-600">
-            {error}
-          </div>
+          <ErrorMessage message={error} />
         )}
 
         {!user && !loading && (
@@ -67,15 +68,22 @@ function Home() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
               <LanguageChart data={languageData} />
 
-              <RepoList repos={repos} />
+              <div className="xl:col-span-2">
+  <RepoList repos={repos} />
+</div>
+              <RecentActivity activity={activity} />
             </div>
           </div>
         )}
       </div>
+      <footer className="mt-16 text-center text-sm text-gray-400">
+  Built with React, Tailwind CSS, and GitHub API
+</footer>
     </div>
+    
   );
 }
 

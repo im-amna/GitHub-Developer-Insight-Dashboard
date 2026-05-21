@@ -49,6 +49,12 @@ function RepoList({ repos }) {
         </div>
       </div>
 
+      {repos.length === 0 && (
+  <p className="text-gray-500">
+    No repositories available
+  </p>
+)}
+
       <div className="space-y-5">
         {sortedRepos.slice(0, 10).map((repo) => (
           <div

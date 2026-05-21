@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { fetchRepos, fetchUser } from "../api/github";
+import { fetchActivity, fetchRepos, fetchUser } from "../api/github";
 
 const useGithubUser = () => {
   const [user, setUser] = useState(null);
   const [repos, setRepos] = useState([]);
+const [activity, setActivity] = useState([]);
 
   const [loading, setLoading] = useState(false);
 
@@ -19,13 +20,17 @@ const useGithubUser = () => {
       setLoading(true);
       setError("");
 
-      const [userData, reposData] = await Promise.all([
-        fetchUser(username),
-        fetchRepos(username),
-      ]);
+     const [userData, reposData, activityData] =
+  await Promise.all([
+    fetchUser(username),
+    fetchRepos(username),
+    fetchActivity(username),
+  ]);
 
       setUser(userData);
       setRepos(reposData);
+      setActivity(activityData);
+
     } catch (err) {
       console.error(err);
 
@@ -44,6 +49,7 @@ const useGithubUser = () => {
   return {
     user,
     repos,
+    activity,
     loading,
     error,
     getGithubData,
