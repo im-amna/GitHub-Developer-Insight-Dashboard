@@ -1,6 +1,6 @@
 # ANSWERS.md
 
-## 1. How to run
+## 1. How to run the project
 
 Install dependencies:
 
@@ -8,7 +8,7 @@ Install dependencies:
 npm install
 ```
 
-Start development server:
+Run development server:
 
 ```bash
 npm run dev
@@ -24,29 +24,29 @@ npm run build
 
 ## 2. Stack choice
 
-I selected React with Vite because it provides fast development, clean component architecture, and easy API integration.
+I selected React with Vite because it provides fast development, reusable component architecture, and efficient API integration.
 
-Tailwind CSS allowed rapid responsive UI development.
+Tailwind CSS helped rapidly build a responsive and modern UI without writing large CSS files.
 
-Axios simplified API handling and error management.
+Axios simplified API requests and centralized error handling.
 
-A worse choice would have been a large full-stack architecture because this assessment mainly focuses on consuming and presenting API data effectively.
+A more complex full-stack setup would have added unnecessary overhead for an API-consumption-focused assessment.
 
 ---
 
-## 3. One real edge case
+## 3. One real edge case handled
 
-Edge case handled:
+Edge case:
 GitHub API rate limit exceeded.
 
-File:
-src/hooks/useGithubUser.js
+Location:
+`src/hooks/useGithubUser.js`
 
 Handling:
-The application checks for HTTP 403 responses and displays a user-friendly error message instead of breaking the UI.
+The application checks for HTTP 403 responses and displays a clear user-friendly message instead of crashing or showing broken UI.
 
-Without this handling:
-Users would see failed requests with no explanation, causing confusion and poor user experience.
+Without handling:
+Users would experience failed requests with no explanation, leading to poor user experience.
 
 ---
 
@@ -56,19 +56,22 @@ AI tools used:
 - ChatGPT
 
 Used for:
-- project planning
-- UI structure ideas
-- architecture suggestions
-- debugging support
-- README drafting
+- feature planning
+- debugging assistance
+- UI improvement suggestions
+- documentation drafting
 
-One change made:
-The original suggested structure was simplified to reduce unnecessary complexity and improve readability for a one-day assessment project.
+One modification made:
+The original architecture suggestions were simplified to keep the project maintainable and achievable within the assessment time limit.
 
 ---
 
 ## 5. Honest gap
 
-One limitation is that the project currently uses basic heuristic logic for developer summaries.
+One current limitation is that the developer summary feature uses basic heuristic analysis.
 
-With more time, I would improve this feature using more advanced repository analysis and contribution insights.
+With more time, I would improve this feature using:
+- contribution analysis
+- repository topic analysis
+- commit frequency analysis
+- advanced GitHub statistics

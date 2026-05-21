@@ -45,13 +45,19 @@ const [activity, setActivity] = useState([]);
       setLoading(false);
     }
   };
-
+const resetData = () => {
+  setUser(null);
+  setRepos([]);
+  setActivity([]);
+  setError("");
+};
   return {
     user,
     repos,
     activity,
     loading,
     error,
+    resetData,
     getGithubData,
   };
 };

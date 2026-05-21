@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { FiSearch, FiX } from "react-icons/fi";
 
-function SearchBar({ onSearch, loading }) {
+function SearchBar({ onSearch, onClear, loading }) {
   const [username, setUsername] = useState("");
 
   const handleSubmit = (e) => {
@@ -11,6 +11,7 @@ function SearchBar({ onSearch, loading }) {
 
   const clearInput = () => {
     setUsername("");
+     onClear();
   };
 
   return (

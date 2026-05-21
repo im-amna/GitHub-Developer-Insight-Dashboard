@@ -12,7 +12,10 @@ import generateSummary from "../utils/generateSummary";
 import LoadingSpinner from "../components/LoadingSpinner";
 import ErrorMessage from "../components/ErrorMessage";
 
+import { useState } from "react";
+
 function Home() {
+  const [darkMode, setDarkMode] = useState(true);
   const {
     user,
     repos,
@@ -20,6 +23,7 @@ function Home() {
     loading,
     error,
     getGithubData,
+    resetData,
   } = useGithubUser();
 
   const languageData = calculateLanguages(repos);
@@ -27,18 +31,44 @@ function Home() {
   const summary = generateSummary(repos);
 
   return (
-    <div className="min-h-screen bg-[#0F172A] p-6">
+    <div
+  className={`min-h-screen p-6 transition-colors duration-300 ${
+    darkMode
+      ? "bg-[#0F172A]"
+      : "bg-gray-100"
+  }`}
+>
       <div className="max-w-7xl mx-auto">
-        <h1 className="text-4xl font-bold mb-2 text-white">
-          Developer Insight Dashboard
+        <h1
+  className={`text-4xl font-bold mb-2 ${
+    darkMode ? "text-white" : "text-black"
+  }`}
+>
+    Developer Insight Dashboard
         </h1>
 
-        <p className="text-gray-300 mb-6">
+
+<button
+  onClick={() => setDarkMode(!darkMode)}
+  className={`mb-6 px-5 py-3 rounded-2xl transition ${
+    darkMode
+      ? "bg-white text-black"
+      : "bg-black text-white"
+  }`}
+>
+  {darkMode ? "Light Mode" : "Dark Mode"}
+</button>
+      <p
+  className={`mb-6 ${
+    darkMode ? "text-gray-300" : "text-gray-600"
+  }`}
+>
           Analyze any GitHub developer profile
         </p>
 
         <SearchBar
           onSearch={getGithubData}
+           onClear={resetData}
           loading={loading}
         />
 
@@ -48,11 +78,19 @@ function Home() {
 
         {!user && !loading && (
          <div className="mt-24 text-center">
-  <h2 className="text-2xl font-semibold mb-3">
+  <h2
+  className={`text-2xl font-semibold mb-3 ${
+    darkMode ? "text-white" : "text-black"
+  }`}
+>
     Search GitHub Developers
   </h2>
 
-  <p className="text-gray-500">
+ <p
+  className={`${
+    darkMode ? "text-gray-300" : "text-gray-600"
+  }`}
+>
     Analyze repositories, languages, activity, and developer strengths
   </p>
 </div>
