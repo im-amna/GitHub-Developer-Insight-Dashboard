@@ -1,0 +1,53 @@
+import { useState } from "react";
+import { fetchRepos, fetchUser } from "../api/github";
+
+const useGithubUser = () => {
+  const [user, setUser] = useState(null);
+  const [repos, setRepos] = useState([]);
+
+  const [loading, setLoading] = useState(false);
+
+  const [error, setError] = useState("");
+
+  const getGithubData = async (username) => {
+    if (!username.trim()) {
+      setError("Please enter a GitHub username");
+      return;
+    }
+
+    try {
+      setLoading(true);
+      setError("");
+
+      const [userData, reposData] = await Promise.all([
+        fetchUser(username),
+        fetchRepos(username),
+      ]);
+
+      setUser(userData);
+      setRepos(reposData);
+    } catch (err) {
+      console.error(err);
+
+      if (err.response?.status === 404) {
+        setError("GitHub user not found");
+      } else if (err.response?.status === 403) {
+        setError("GitHub API rate limit exceeded");
+      } else {
+        setError("Something went wrong");
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return {
+    user,
+    repos,
+    loading,
+    error,
+    getGithubData,
+  };
+};
+
+export default useGithubUser;
