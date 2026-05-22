@@ -23,3 +23,12 @@ export const fetchActivity = async (username) => {
 
   return response.data;
 };
+
+export const searchRepositories =
+  async (query) => {
+    const response = await githubAPI.get(
+      `/search/repositories?q=${query}&per_page=10`
+    );
+
+    return response.data.items;
+  };
