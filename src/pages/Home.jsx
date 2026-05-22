@@ -51,6 +51,7 @@ function Home() {
 
       setCandidates(rankedCandidates);
     } catch (err) {
+      console.error(err);
       setError(
         "Failed to fetch GitHub developers."
       );

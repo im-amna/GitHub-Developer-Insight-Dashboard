@@ -39,13 +39,13 @@ The application allows users to search GitHub developers and analyze their repos
 Clone repository:
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/im-amna/GitHub-Developer-Insight-Dashboard
 ```
 
 Move into project:
 
 ```bash
-cd github-dashboard
+cd GitHub-Developer-Insight-Dashboard
 ```
 
 Install dependencies:
@@ -83,12 +83,8 @@ Endpoints used:
 
 ## Edge Cases Handled
 
-- Invalid GitHub usernames
 - Empty input validation
-- GitHub API rate limits
-- Empty repositories
-- Slow API responses
-- Network/API failures
+- GitHub API rate limit
 
 ---
 
@@ -109,14 +105,11 @@ src/
 
 ## Main Features Explained
 
-### Developer Strength Summary
-Generates developer insights based on repository languages and activity.
+### Fetch Developers
+Fetching profile based on the score from JD
 
-### Language Analytics
-Visualizes top programming languages using charts.
-
-### Recent Activity
-Displays latest public GitHub events including commits and pull requests.
+### Compare developers
+Comparing developers which one is most suitable
 
 ### Theme Toggle
 Supports both dark and light mode for better user experience.
@@ -131,15 +124,9 @@ Deployed using Vercel.
 
 ## Future Improvements
 
-- Compare developers
 - Search history
-- Export analytics
 - Contribution heatmaps
 - Advanced GitHub statistics
 - Local storage persistence
 
 ---
-
-## Author
-
-Built for the Dev Weekends Fellowship technical assessment.

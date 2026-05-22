@@ -1,5 +1,4 @@
 import { useState } from "react";
-import FitLetterModal from "./FitLetterModal";
 
 function CandidateCard({
   candidate,
@@ -154,29 +153,11 @@ function CandidateCard({
             View GitHub Profile
           </a>
 
-          {/* AI Fit Letter Button */}
-          <button
-            onClick={() => setShowFitLetter(true)}
-            title="Generate AI Fit Letter"
-            className={`px-3 py-2.5 rounded-xl border text-sm transition ${
-              darkMode
-                ? "border-white/10 bg-white/5 hover:bg-white/10 text-white"
-                : "border-slate-200 bg-white hover:bg-slate-100 text-slate-700"
-            }`}
-          >
-            ✨
-          </button>
+         
         </div>
       </div>
 
-      {/* Fit Letter Modal */}
-      {showFitLetter && (
-        <FitLetterModal
-          candidate={candidate}
-          darkMode={darkMode}
-          onClose={() => setShowFitLetter(false)}
-        />
-      )}
+      
     </>
   );
 }
